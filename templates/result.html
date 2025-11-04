@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="static/style.css">
+    <link rel="icon" type="image" href="static/images/logo.jpg">
+    <title>Learn - {{ category }}</title>
+</head>
+<body>
+    <div class="container">
+        <header class="top-bar">
+            <div class="sitename">
+                <img src="static/images/logo.jpg" alt="PhishCatcher Logo" class="logo">
+                <p>PhishCatcher</p>
+            </div>
+            <nav>
+                <ul class="nav-list">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/learn" class="active">Learn</a></li>
+                    <li><a href="/about">About</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main>
+            <div class="results-container">
+                <h2>Your score is: {{ score }}/{{ total }}</h2>
+                <div class="button-group">
+                <form method="POST" action="{{ url_for('start_quiz') }}">
+                <input type="hidden" name="category" value="{{ category }}">
+                <button type="submit" button class="button-style">Retake Quiz</button>
+            </form>
+                <a href="{{ url_for('category_selection') }}" button class="button-style">Select Category</a>
+        </div></div>
+            
+            <div class="detail-review">
+                {% if score == total %}
+                    <p>Status: Congratulations on getting the highest score!</p>
+                {% elif score > total / 2 %}
+                    <p>Status: You are getting there!</p>
+                {% else %}
+                    <p>Status: Better luck next time!</p>
+                {% endif %}
+                 <p><b>Detail Review:</b></p>
+                </div>
+            <div class="results-card">
+            {% for f in explanation %}
+            <div class="explanation-box {% if f.is_correct %}correct{% else %}incorrect{% endif %}">
+                <p>{{ f.message | replace('\n', '<br>') | safe }}<br>
+                <br>{{ f.question }}<br>
+                <br><b>You Selected:</b> {{ f.selected }}<br>
+                <b>Correct Answer:</b> {{ f.correct }}<br>
+                <b>Explanation:</b> {{ f.explanation }}</p>
+            </div> 
+            {% endfor %}
+        </div></div>
+        </main>
+    </div>
+</body>
+</html>

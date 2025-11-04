@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="static/style.css">
+    <link rel="icon" type="image" href="static/images/logo.jpg">
+    <title>Learn - {{ category }}</title>
+</head>
+<body>
+    <div class="container">
+
+    <header class="top-bar">
+      <div class="sitename">
+      <img src="static/images/logo.jpg" alt="PhishCatcher Logo" class="logo">
+      <p>PhishCatcher</p></div>
+      <nav>
+        <ul class="nav-list">
+          <li><a href="/">Home</a></li>
+          <li><a href="/learn" class="active">Learn</a></li>
+          <li><a href="/about">About</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main>
+      <div class="questions">
+            <h2>{{ category }}</h2></div>
+
+            <div class="question-container">
+            <div class="q-box">
+                <p>{{ question.message | replace('\n', '<br>') | safe }}</p>
+                <br>
+                <p>Question: {{ question.question }}</p>
+            </div>
+            <div class="options">
+            <form method="POST" action="{{ url_for('submit_answer') }}">
+                <input type="hidden" name="question_id" value="{{ question.id }}">
+                {% for option in question.options %}
+                        <button type="submit" class="option-button" name="selected_option" value="{{ loop.index0 }}">
+                        {{ option }}
+                        </button>
+                {% endfor %}
+            </form></div></div>
+    </main>
+</body>
+</html>

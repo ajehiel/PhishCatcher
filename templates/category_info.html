@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="static/style.css">
+    <link rel="icon" type="image" href="static/images/logo.jpg">
+    <title>PhishCatcher - Learn</title>
+</head>
+<body>
+    <div class="container">
+
+    <header class="top-bar">
+      <div class="sitename">
+      <img src="static/images/logo.jpg" alt="PhishCatcher Logo" class="logo">
+      <p>PhishCatcher</p></div>
+      <nav>
+        <ul class="nav-list">
+          <li><a href="/">Home</a></li>
+          <li><a href="/learn" class="active">Learn</a></li>
+          <li><a href="/about">About</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main>
+      <img src="{{ url_for('static', filename=category_bg[category]) }}" alt="{{ category }}" class="category-bg">
+        <div class="intro">
+        <h2>{{ category }}</h2>
+        <p class="info">{{ category_info[category] }}</p>
+        <form method="POST" action="{{ url_for('start_quiz') }}" class="form-wrapper">
+            <input type="hidden" name="category" value="{{ category }}">
+            <button type="submit" class="button-style" id="learn-button">Continue</button>
+        </form>
+        <a href="{{ url_for('category_selection') }}" class="button-style" id="back-button">Back</a>
+    </main>
+</body>
+</html>

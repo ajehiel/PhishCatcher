@@ -1,0 +1,526 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, sans-serif;
+  background-color: #ffffff;
+}
+
+.container {
+  width: 100%;
+}
+
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;        
+  font-family: Inter, sans-serif;
+  height: auto; 
+  min-height: 164px; 
+  margin-left: 5vw; 
+  margin-right: 5vw;
+}
+
+.sitename {
+  display: flex;
+  align-items: center; 
+  gap: 3px;
+}
+
+.top-bar p {
+  font-size: 20px;
+  font-style: medium;
+  font-weight: normal;
+}
+
+.nav-list {
+  display: flex;
+  gap: 1rem;  
+  list-style: none;
+}
+
+.nav-list a {
+  text-decoration: none;
+  padding: 14px 24px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 20px;
+  font-weight: normal;
+  color: #000000;
+  gap: 8px;
+}
+
+.nav-list a:hover,
+.nav-list a.active {
+  background: #000000;
+  color: #e6e2e2;
+}
+
+.logo {
+  height: 59px;    
+  margin-right: 1px; 
+}
+
+.intro {
+  text-align: left;
+  font-family: Inter, sans-serif;
+  margin-left: 5vw;  
+  margin-right: 5vw;
+  box-sizing: border-box;
+  vertical-align: middle;
+  position: relative;
+}
+
+.intro h2 {
+  color: #000000;
+  font-size: clamp(2rem, 5vw, 4rem);  
+  font-weight: 700;
+  font-style: bold;
+  padding-top: 24px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+
+.intro p {
+  color: #555;
+  font-size: 24px;
+  padding-top: 24px;
+  font-style: normal;
+  font-weight: normal;
+  line-height: 1.5;
+  width: 100%; 
+  max-width: 771px; 
+}
+
+.background {
+  background-image: url('images/buildingbg.png');
+  height: 100vh; 
+  width: 100%;
+  background-size: cover;
+  background-position: center center;
+  background-attachment: scroll;  
+}
+
+h2.about {
+  padding-top: 59px;
+}
+
+p.about {
+  font-size: 20px;
+}
+
+p.learn {
+  color: #000000;
+  font-size: 20px;
+  margin-left: 28px;
+}
+
+p.info {
+  color: #000000;
+  font-size: 20px;
+  width: 100%;  
+  max-width: 486px; 
+  font-weight: bold;
+}
+
+h2.category {
+  text-align: center;
+}
+
+#learn-button {
+  position: fixed;
+  bottom: 59px;   
+  right: 59px;   
+}
+
+#back-button {
+  position: fixed; 
+  bottom: 59px;   
+  left: 59px;   
+}
+
+.bg-image {
+  position: absolute;
+  height: 37.6vw;  
+  width: 50vw;  
+  top: 30vh;  
+  right: 0;
+  z-index: -1;
+}
+
+.category-bg {
+  position: absolute;
+  height: 42.95vw; 
+  width: 35vw;  
+  top: 20vh; 
+  right: 0;
+  z-index: -1; 
+}
+
+.url-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.5rem;
+}
+
+.form-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;  
+  gap: 0.5rem;
+  width: 100%;
+  max-width: 600px;
+  margin-bottom: 2px;
+  padding-top: 24px;
+}
+
+input[type="text"] {
+  all: unset;
+  width: 100%;           
+  padding: 15px 20px;
+  border-radius: 4px;
+  background-color: #DBD8D9;
+  color: #000;             
+  box-sizing: border-box;
+}
+
+.button-style {
+  all: unset;
+  background: #080808;
+  color: #ffffff;
+  border-radius: 8px;
+  padding: 14px 24px;
+  cursor: pointer;
+  font-weight: normal;
+  align-self: center;      
+  text-align: center;
+  font-size: 20px;
+}
+
+.button-style:hover { opacity: 0.8;
+}
+
+#loading-spinner {
+  display: none;
+  text-align: center;
+  margin-top: 2px;
+  color: #555;
+  margin-bottom: 2px;
+}
+
+.result {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  align-items: center;
+}
+
+.alert-box {
+  padding: 3px;
+  text-align: left;
+  width: 100%;
+  max-width: 600px;
+}
+
+.alert-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  text-align: left;        
+  align-self: stretch;     
+}
+
+.url-display {
+  border-radius: 4px;
+  padding: 15px 25px;
+  word-wrap: break-word;
+  color: #000;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 600px;
+  text-align: center;
+}
+
+.safe { background-color: #81c784;
+}
+
+.likely { background: #d8dd91;
+}
+
+.phishing { background: #D96767;
+}
+
+.error { background: #DBD8D9;
+}
+
+.categories {
+  display: flex;
+  flex-direction: column;
+  align-items: center;  
+  width: 100%;  
+  margin: 0 auto;
+}
+
+.categories p {
+  color: #000000;
+  font-size: 24px;
+  font-style: normal;
+  font-weight: normal;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.img-button {
+  align-items: center;
+  border: none;
+  background: none;
+  outline: none;
+  cursor: pointer;
+  position: relative;
+}
+
+.img-button img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.img-button:hover {
+  opacity: 0.8;
+}
+
+.q-box {
+  display: flex;
+  flex-direction: column;
+  width: 100%; 
+  max-width: 528px; 
+  height: auto; 
+  background-color: #ebebeb;
+  border-radius: 12px;
+  font-size: 24px;
+  color: #000;
+  padding: 50px;
+  box-sizing: border-box; 
+  line-height: 150%;
+}
+
+.q-box p {
+  width: 100%; 
+  max-width: 528px;
+  height: auto; 
+  margin: 0; 
+  text-align: left;
+}
+
+.learning-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;  
+  max-width: 439px;  
+  background-color: #ffffff;
+  border-radius: 12px;
+  color: #000;
+  margin-top: 24px;
+  margin-left: 5vw;  
+  box-shadow: 0px 10px 100px 0px #0000004D;
+  backdrop-filter: blur(130px);
+  padding: 22px;
+  position: relative;
+}
+
+.learning-card p {
+  font-size: 22px;
+  margin-bottom: 15px;
+}
+
+.learning-card ul {
+  margin: 0;
+  padding-left: 25px; 
+  list-style-type: disc;
+}
+
+.learning-card li {
+  margin-bottom: 10px;
+  font-size: 22px;
+}
+
+.question-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  max-width: 1200px; 
+  margin: 0 auto; 
+  box-sizing: border-box;
+  margin-top: 50px;
+}
+
+.questions {
+  font-family: Inter, sans-serif;
+  box-sizing: border-box;
+  vertical-align: middle;
+  flex: 1; 
+}
+
+.questions h2 {
+  font-size: clamp(2rem, 5vw, 4rem);  
+  text-align: center;
+  width: 100%; 
+  max-width: 472px;
+  margin-left: 5vw;  
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  align-items: center;
+}
+
+.options button {
+  padding: 22px;
+  height: 80px;
+  border: none;
+  background-color: #ffffff;
+  color: rgb(2, 2, 2);
+  box-shadow: 0px 10px 100px 0px #0000004D;
+  backdrop-filter: blur(130px);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s;
+  font-size: 15px;
+  margin-bottom: 50px;
+}
+
+.results-container {
+  display: flex;
+  justify-content: start;
+}
+
+.results-container h2 {
+  font-size: clamp(2rem, 5vw, 4rem);  
+  margin-left: 5vw;
+}
+
+.button-group {
+  display: flex;
+  justify-content: start;
+}
+
+.categories-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center; 
+  gap: 1px; 
+  max-width: 100%;
+}
+
+.categories {
+  text-align: center;
+  margin: 0;
+  width: calc(33.33% - 1px);
+}
+
+.detail-review {
+  margin-left: 5vw;  
+  font-size: 22px;
+  color: #000;
+}
+
+.results-card {
+  padding: 10px; 
+}
+
+.explanation-box {
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  color: #000;
+  margin-top: 24px;
+  margin-left: 5vw;  
+  margin-right: 5vw;
+  box-shadow: 0px 10px 100px 0px #0000004D;
+  backdrop-filter: blur(130px);
+  padding: 22px;
+  text-align: left;
+}
+
+.explanation-box.correct {
+  background-color: #81c784;
+}
+
+.explanation-box.incorrect {
+  background-color: #D96767;
+}
+
+
+
+@media (max-width: 768px) {
+  .top-bar {
+    margin-top: 1rem;
+  }
+  .nav-list {
+    flex-direction: column; 
+    gap: 2rem;
+  }
+
+  .nav-list a{
+    font-size: 1rem; 
+    margin-right: 1rem;
+  }
+
+  .intro h2 {
+    font-size: 3rem; 
+  }
+
+  .bg-image, .category-bg {
+    display: none;  
+  }
+
+  .question-container {
+    flex-direction: column;  
+  }
+
+  .categories {
+    width: 100%;  
+  }
+
+  .top-bar, .intro, .explanation-box {
+    margin-left: 2vw;
+    margin-right: 2vw;
+  }
+
+  .result {
+    align-items: center;
+  }
+
+  .results-container h2 {
+    margin-left: 1rem;
+    font-size: 1.5rem;
+  }
+
+  .button-style {
+    font-size: 1rem;
+  }
+}
+
+

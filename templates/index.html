@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="static/style.css">
+  <link rel="icon" type="image" href="static/images/logo.jpg">
+  <title>PhishCatcher - Home</title>
+</head>
+
+<body>
+  <div class="container">
+
+    <header class="top-bar">
+      <div class="sitename">
+      <img src="static/images/logo.jpg" alt="PhishCatcher Logo" class="logo">
+      <p>PhishCatcher</p></div>
+      <nav>
+        <ul class="nav-list">
+          <li><a href="/" class="active">Home</a></li>
+          <li><a href="/learn">Learn</a></li>
+          <li><a href="/about">About</a></li>
+        </ul>
+      </nav>
+    </header>
+<main>
+    <div class="intro">
+      <h2>Check if a link is safe</h2>
+      <p>Designed to benefit a diverse range of user groups
+        who are commonly exposed to phishing threats and
+        would gain from increased cybersecurity
+        awareness.
+      </p>
+    </div>
+
+    <div class="url-box">
+      <div class="form-wrapper">
+        <form method="POST" onsubmit="showLoading(event)">
+          <input type="text" name="url" placeholder="Enter a URL..." required>
+          <button class="button-style" id="scan-button" type="submit">Scan</button>
+
+          <div id="loading-spinner">
+            <p>🔍 Scanning the URL... Please wait while we verify its safety.</p>
+          </div>
+        </form>
+      </div>
+    </div>
+
+      {% if url and result %}
+      <div class="result">
+        {% if result.verdict == 'safe' and result.score == 0%}
+        <div class="alert-box">
+          <p>🟢 Safe Link Detected!</p>
+          <p>Risk Score: {{ result.risk }}</p>
+        </div>
+        <div class="url-display safe">{{ url }}</div>
+        <div class="alert-box">
+          <p>This URL appears to be secure. No phishing or malware signs were found.</p>
+        </div>
+
+        {% elif result.verdict == 'safe' and result.score <=2 %}
+         <div class="alert-box">
+          <p>🟡 Likely Safe Link Detected!</p>
+          <p> Score: {{ result.risk }}</p>
+        </div>
+        <div class="url-display likely">{{ url }}</div>
+        <div class="alert-box">
+          <p>This URL appears to be likely safe, but it has a few minor suspicious signs.</p>
+          <p>Potential Threat Found:
+             <ul>
+              {% for trigger in result.triggers %}
+                <li>{{ trigger }}</li>
+              {% endfor %}
+            </ul>
+          </p>
+          </p>
+        </div>
+        {% elif result.verdict == 'phishing' %}
+        <div class="alert-box">
+          <p>🔴 Suspicious URL Detected!</p> 
+          <p>Risk Score: {{ result.risk }}</p>
+        </div>
+        <div class="url-display phishing">{{ url }}</div>
+        <div class="alert-box">
+          <p>Potential Threat Found:
+            <ul>
+              {% for trigger in result.triggers %}
+                <li>{{ trigger }}</li>
+              {% endfor %}
+            </ul>
+          </p>
+        </div>
+    
+        {% else %}
+        <div class="alert-box">
+          <p>❌Error: Invalid URL</p>
+        </div>
+          <div class="url-display error">{{ url }}</div>
+          <div class="alert-box">
+          <p>Unable to analyze. Please try again.</p>
+        </div>
+        {% endif %}
+      </div>
+      {% endif %}
+<main>
+  </div>
+
+<script>
+  function showLoading(event) {
+    event.preventDefault();
+
+    document.getElementById('scan-button').style.display = 'none';
+    document.getElementById('loading-spinner').style.display = 'block';
+
+    setTimeout(() => {
+      event.target.submit();
+    }, 300);
+  }
+
+  window.addEventListener('pageshow', function(event) {
+    if (event.persisted || performance.navigation.type === 1) {
+      document.querySelector('.result')?.remove();
+    }
+  });
+</script>
+
+</body>
+
+</html>

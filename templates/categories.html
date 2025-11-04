@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="static/style.css">
+    <link rel="icon" type="image" href="static/images/logo.jpg">
+    <title>PhishCatcher - Learn</title>
+</head>
+<body>
+    <div class="container">
+
+    <header class="top-bar">
+      <div class="sitename">
+      <img src="static/images/logo.jpg" alt="PhishCatcher Logo" class="logo">
+      <p>PhishCatcher</p></div>
+      <nav>
+        <ul class="nav-list">
+          <li><a href="/">Home</a></li>
+          <li><a href="/learn" class="active">Learn</a></li>
+          <li><a href="/about">About</a></li>
+        </ul>
+      </nav>
+    </header>
+  <main>
+  <div class="intro">
+    <h2 class="category">Scenario-Based Learning</h2>
+    <div class="categories-container">
+      {% for category, image_path in category_images.items() %}
+        <form method="POST" action="{{ url_for('category_selection') }}" class="categories">
+          <input type="hidden" name="category" value="{{ category }}">
+          <button type="submit" class="img-button">
+            <img src="{{ url_for('static', filename=image_path) }}" alt="{{ category }}">
+          </button>
+          <p>{{ category }}</p>
+        </form>
+      {% endfor %}
+    </div>
+    <a href="{{ url_for('learn') }}" class="button-style" id="learn-button">Back</a>
+  </div>
+</main>
+
+
+</body>
+</html>
